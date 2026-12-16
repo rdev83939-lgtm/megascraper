@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Megascraper</title>
+        <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22mg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23b6ff3b%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2300e5ff%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2292%22%20height%3D%2292%22%20rx%3D%2224%22%20fill%3D%22%230a0a0a%22%20stroke%3D%22url%28%23mg%29%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M18%2072V24h13l17%2023%2017-23h13v48H65V45L48%2067%2031%2045v27z%22%20fill%3D%22url%28%23mg%29%22/%3E%3Cpath%20d%3D%22M41%2017l17%209-17%209z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family:
+                    "Inter",
+                    -apple-system,
+                    BlinkMacSystemFont,
+                    "Segoe UI",
+                    sans-serif;
+                background: #000;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                color: #fff;
+            }
+
+            .container {
+                max-width: 900px;
+                width: 100%;
+                background: #0a0a0a;
+                border-radius: 20px;
+                padding: 40px;
+                box-shadow: 0 0 60px rgba(0, 229, 255, 0.08);
+                border: 1px solid #222;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+                font-weight: 700;
+                margin-bottom: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .brand {
+                letter-spacing: 1px;
+            }
+
+            .brand b {
+                background: linear-gradient(135deg, #b6ff3b 0%, #00e5ff 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent;
+            }
+
+            .app-icon {
+                width: 64px;
+                height: 64px;
+                flex-shrink: 0;
+                filter: drop-shadow(0 0 12px rgba(0, 229, 255, 0.35));
+            }
+
+            .subtitle {
+                text-align: center;
+                font-size: 1.1rem;
+                color: rgba(255, 255, 255, 0.8);
+                margin-bottom: 30px;
+            }
+
+            .info-box {
+                background: rgba(255, 255, 255, 0.15);
+                border-radius: 12px;
+                padding: 20px;
+                margin-bottom: 30px;
+                border-left: 4px solid #b6ff3b;
+            }
+
+            .info-box p {
+                line-height: 1.6;
+                color: rgba(255, 255, 255, 0.9);
+            }
+
+            .controls {
+                display: flex;
+                gap: 15px;
+                margin-bottom: 25px;
+                flex-wrap: wrap;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                border: none;
+                border-radius: 10px;
+                font-size: 1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                font-family: "Inter", sans-serif;
+                text-decoration: none;
+                display: inline-block;
+            }
+
+            .btn-primary {
+                background: linear-gradient(135deg, #b6ff3b 0%, #7ed321 100%);
+                color: white;
+                flex: 1;
+            }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(182, 255, 59, 0.4);
+            }
+
+            .btn-secondary {
+                background: rgba(255, 255, 255, 0.2);
+                color: white;
+                flex: 1;
+            }
+
+            .btn-secondary:hover {
+                background: rgba(255, 255, 255, 0.3);
+                transform: translateY(-2px);
+            }
+
+            .install-buttons {
+                display: flex;
+                gap: 15px;
+                margin-top: 20px;
+            }
+
+            .btn-install {
+                background: linear-gradient(135deg, #b6ff3b 0%, #00e5ff 100%);
+                color: #000;
+                flex: 1;
+                font-size: 1.1rem;
+                padding: 16px;
+                border-radius: 12px;
+            }
+
+            .btn-install.btn-copy {
+                background: #111;
+                color: #fff;
+                border: 1px solid #00e5ff;
+            }
+
+            .btn-install:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(182, 255, 59, 0.35);
+            }
+
+            .btn-install.btn-copy:hover {
+                box-shadow: 0 8px 25px rgba(0, 229, 255, 0.35);
+            }
+
+            .btn-install:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+            .scrapers-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+
+            .scraper-item {
+                background: rgba(255, 255, 255, 0.1);
+                border: 2px solid rgba(255, 255, 255, 0.2);
+                border-radius: 10px;
+                padding: 15px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                user-select: none;
+            }
+
+            .scraper-item:hover {
+                background: rgba(255, 255, 255, 0.15);
+                border-color: rgba(255, 255, 255, 0.4);
+            }
+
+            .scraper-item.selected {
+                background: rgba(182, 255, 59, 0.3);
+                border-color: #b6ff3b;
+                box-shadow: 0 4px 15px rgba(182, 255, 59, 0.3);
+            }
+
+            .scraper-item input[type="checkbox"] {
+                display: none;
+            }
+
+            .scraper-item label {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                cursor: pointer;
+                font-weight: 500;
+            }
+
+            .checkbox-custom {
+                width: 20px;
+                height: 20px;
+                border: 2px solid rgba(255, 255, 255, 0.5);
+                border-radius: 5px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: all 0.3s ease;
+            }
+
+            .scraper-item.selected .checkbox-custom {
+                background: #b6ff3b;
+                border-color: #b6ff3b;
+            }
+
+            .checkbox-custom::after {
+                content: "✓";
+                color: #000;
+                font-size: 14px;
+                font-weight: bold;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+            }
+
+            .scraper-item.selected .checkbox-custom::after {
+                opacity: 1;
+            }
+
+            .counter {
+                text-align: center;
+                font-size: 1.1rem;
+                margin-bottom: 20px;
+                padding: 12px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 10px;
+                font-weight: 600;
+            }
+
+            .counter span {
+                color: #b6ff3b;
+                font-size: 1.3rem;
+            }
+
+            @keyframes pulse {
+                0%,
+                100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.7;
+                }
+            }
+
+            .install-url {
+                background: #000;
+                padding: 15px;
+                border-radius: 10px;
+                margin-top: 20px;
+                word-break: break-all;
+                font-family: "Courier New", monospace;
+                font-size: 0.9rem;
+                color: #a5f3fc;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            @media (max-width: 768px) {
+                .container {
+                    padding: 25px;
+                }
+
+                h1 {
+                    font-size: 2rem;
+                }
+
+                .scrapers-grid {
+                    grid-template-columns: repeat(
+                        auto-fill,
+                        minmax(150px, 1fr)
+                    );
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <h1>
+                <svg class="app-icon" role="img" aria-label="Megascraper logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+                <defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6ff3b"/><stop offset="1" stop-color="#00e5ff"/></linearGradient></defs>
+                <rect x="2" y="2" width="92" height="92" rx="24" fill="#0a0a0a" stroke="url(#mg)" stroke-width="3"/>
+                <path d="M18 72V24h13l17 23 17-23h13v48H65V45L48 67 31 45v27z" fill="url(#mg)"/>
+                <path d="M41 17l17 9-17 9z" fill="#fff"/>
+                </svg>
+                <span class="brand">MEGA<b>SCRAPER</b></span>
+            </h1>
+            <p class="subtitle">Configure your streaming sources</p>
+
+            <div class="info-box">
+                <p>
+                    Select the scrapers you want to use. By default, all
+                    scrapers are enabled. Choosing fewer scrapers may improve
+                    performance.
+                </p>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-secondary" onclick="selectAll()">
+                    Select All
+                </button>
+                <button class="btn btn-secondary" onclick="selectNone()">
+                    Select None
+                </button>
+            </div>
+
+            <div class="counter">
+                <span id="selectedCount">27</span> /
+                <span id="totalCount">27</span> scrapers selected
+            </div>
+
+            <div class="scrapers-grid" id="scrapersGrid">
+                <!-- Scrapers will be populated here -->
+            </div>
+
+            <div class="install-buttons">
+                <button
+                    class="btn btn-install"
+                    id="btnInstallClient"
+                    onclick="installClient()"
+                >
+                    Install on Device
+                </button>
+                <button
+                    class="btn btn-install btn-copy"
+                    id="btnCopy"
+                    onclick="copyUrl()"
+                >
+                    Copy URL
+                </button>
+            </div>
+
+            <div class="install-url" id="installUrl" style="display: none">
+                Paste this URL in Stremio:
+                <span id="urlText"></span>
+            </div>
+        </div>
+
+        <script>
+            const scrapers = [
+                "4KHDHub",
+                "AnimeKai",
+                "HDHub4u",
+                "NetMirror",
+                "Castle",
+                // "DVDPlay",
+                // "HDRezka",
+                // "MalluMV",
+                // "Mint",
+                // "Mapple",
+                // "MovieBox",
+                // "MoviesMod",
+                // "MyFlixer",
+                // "ShowBox",
+                "StreamFlix",
+                // "UHDMovies",
+                // "Videasy",
+                // "VidLink",
+                // "VidNest",
+                // "VidNest-Anime",
+                // "VidRock",
+                // "VidSrc",
+                "VixSrc",
+                "WebStreamr",
+                // "Watch32",
+                // "XPrime",
+                "YFlix",
+				///////new providers
+									"Aniarsiv",
+"Animecix",
+"Animeler",
+"Animetr",
+"Animexe",
+"Anizm",
+"Asyaanimeleri",
+"Asyadizi",
+"Asyadizileriizle",
+"Asyafanatikleri",
+"Asyafilmizle",
+"Asyamax",
+"Asyawatch",
+"Atv",
+"Belgeselx",
+"Bicaps",
+"Bigbullpremium",
+"Birasyadizi",
+"Buzfilmizle3",
+"Canlidizi",
+"Canlitv-spor",
+"Cizgimax",
+"Cizgisite",
+"Ddizi",
+"Ddizibox",
+"Ddizimag",
+"Diziabi",
+"Diziasia",
+"Dizibaba",
+"Dizibak",
+"Dizibal",
+"Dizibol",
+"Dizibox",
+"Diziboxizle",
+"Dizican",
+"Dizicehennemi",
+"Dizidad",
+"Dizifilmizle",
+"Dizifon",
+"Dizigecesi",
+"Dizigom",
+"Diziizle",
+"Dizikorea3",
+"Dizikutusu",
+"Dizilab",
+"Dizilife",
+"Dizilla",
+"Dizimanya",
+"Dizimom",
+"Dizipal",
+"Dizipod",
+"Dizirella",
+"Diziroll",
+"Dizisol",
+"Dizist",
+"Diziwatch",
+"Diziyou",
+"Dmax",
+"Dramadizilerim",
+"Dramadunyam",
+"Dramavakti",
+"Filmburada",
+"Filmcibaba",
+"Filmdozu",
+"Filmekseni",
+"Filmgecesi",
+"Filmifullizle",
+"Filmizle",
+"Filmizlech",
+"Filmizlehell",
+"Filmizyon",
+"Filmkovasi",
+"Filmmakinesi",
+"Filmmirasim",
+"Filmmodu",
+"Fullhdfilm",
+"Fullhdfilmizlesene",
+"Hdfilmcehennemi",
+"Hdfilmcehennemi2",
+"Hdfilmdelisi",
+"Hdfilmdiziizle",
+"Hdfilmizle",
+"Hdfilmizlebest",
+"Hdkore",
+"Inattvdizi",
+"Inattvfilmler",
+"Izle7",
+"Izlefilm",
+"Jetfilmizle",
+"Kanald",
+"Koreanturk",
+"Kralfilmizle",
+"Kultfilmler",
+"Liderfilm",
+"Lovefilm",
+"Minidiziizle",
+"Minikacocuk",
+"Minikago",
+"Netfilmizle",
+"Nowtv",
+"Onepacetr",
+"Onlinedizi",
+"Onlinefilmizle",
+"Openanime",
+"P720pizle",
+"Puhutv",
+"Rectv",
+"Roketdizi",
+"Seicode",
+"Selcukflix",
+"Setfilmizle",
+"Sezonlukdizi",
+"Shortizle",
+"Showtv",
+"Sinemacx",
+"Sinemaizle",
+"Sinemakolik",
+"Sinemetrik",
+"Sinezy",
+"Sonanime",
+"Startv",
+"Tlctr",
+"Toruko",
+"Trdiziizle",
+"Trt1",
+"Turkanimetv",
+"Turkcecizgi",
+"Turkcedizi",
+"Tv2",
+"Tv8",
+"Tvdiziler",
+"Ultrafilmizle",
+"Venusfilmizle",
+"Webdramaturkey2",
+"Webfilmizle",
+"Weboo",
+"Webteizle",
+"Yabancidizi",
+"Yerlidiziler",
+"Yesilcamtv",
+"Youtubedizifilm",
+"Zdizi",
+"Zipfilmizle",
+            ];
+
+            let selectedScrapers = new Set(scrapers);
+
+            function initScrapers() {
+                const grid = document.getElementById("scrapersGrid");
+                document.getElementById("totalCount").textContent =
+                    scrapers.length;
+
+                scrapers.forEach((scraper) => {
+                    const div = document.createElement("div");
+                    div.className = "scraper-item selected";
+                    div.innerHTML = `
+                    <label>
+                        <div class="checkbox-custom"></div>
+                        <span>${scraper}</span>
+                    </label>
+                `;
+                    div.onclick = () => toggleScraper(scraper, div);
+                    grid.appendChild(div);
+                });
+
+                updateCounter();
+            }
+
+            function toggleScraper(scraper, element) {
+                if (selectedScrapers.has(scraper)) {
+                    selectedScrapers.delete(scraper);
+                    element.classList.remove("selected");
+                } else {
+                    selectedScrapers.add(scraper);
+                    element.classList.add("selected");
+                }
+                updateCounter();
+            }
+
+            function selectAll() {
+                selectedScrapers = new Set(scrapers);
+                document.querySelectorAll(".scraper-item").forEach((el) => {
+                    el.classList.add("selected");
+                });
+                updateCounter();
+            }
+
+            function selectNone() {
+                selectedScrapers.clear();
+                document.querySelectorAll(".scraper-item").forEach((el) => {
+                    el.classList.remove("selected");
+                });
+                updateCounter();
+            }
+
+            function updateCounter() {
+                const count = selectedScrapers.size;
+                document.getElementById("selectedCount").textContent = count;
+
+                const btnClient = document.getElementById("btnInstallClient");
+                const btnCopy = document.getElementById("btnCopy");
+
+                if (count === 0) {
+                    btnClient.disabled = true;
+                    btnCopy.disabled = true;
+                } else {
+                    btnClient.disabled = false;
+                    btnCopy.disabled = false;
+                }
+            }
+
+            function getManifestUrl() {
+                const config = {
+                    scrapers: Array.from(selectedScrapers),
+                };
+                const configEncoded = btoa(JSON.stringify(config));
+                return `${window.location.origin}/${configEncoded}/manifest.json`;
+            }
+
+            function showUrl(url) {
+                document.getElementById("urlText").textContent = url;
+                document.getElementById("installUrl").style.display = "block";
+            }
+
+            function installClient() {
+                if (selectedScrapers.size === 0) return;
+
+                const manifestUrl = getManifestUrl();
+                showUrl(manifestUrl);
+
+                // Convert http(s) to stremio scheme
+                const stremioUrl = manifestUrl.replace(
+                    /^https?:\/\//,
+                    "stremio://",
+                );
+                //window.location.href = stremioUrl;
+            }
+
+            async function copyUrl() {
+                if (selectedScrapers.size === 0) return;
+
+                const manifestUrl = getManifestUrl();
+                showUrl(manifestUrl);
+
+                const btn = document.getElementById("btnCopy");
+                let copied = true;
+                try {
+                    await navigator.clipboard.writeText(manifestUrl);
+                } catch (e) {
+                    // navigator.clipboard is unavailable on plain http
+                    const area = document.createElement("textarea");
+                    area.value = manifestUrl;
+                    document.body.appendChild(area);
+                    area.select();
+                    copied = document.execCommand("copy");
+                    area.remove();
+                }
+
+                btn.textContent = copied ? "Copied ✓" : "Copy failed";
+                clearTimeout(btn.resetTimer);
+                btn.resetTimer = setTimeout(() => {
+                    btn.textContent = "Copy URL";
+                }, 2000);
+            }
+
+            // Initialize on page load
+            initScrapers();
+        </script>
+    </body>
+</html>
