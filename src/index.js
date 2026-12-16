@@ -225,9 +225,7 @@ safeLoad("Yesilcamtv", () => require("./providers/yesilcamtv"));
 safeLoad("Youtubedizifilm", () => require("./providers/youtubedizifilm"));
 safeLoad("Zdizi", () => require("./providers/zdizi"));
 safeLoad("Zipfilmizle", () => require("./providers/zipfilmizle"));
-```[cite: 2]
 
-*(Tip: If your file is inside `src/index.js`, the relative path from `src/` to `src/providers/` is `./providers/...` rather than `./src/providers/...`.)*
 ////////////////
 // List of available scrapers (derived from loaded ones)
 const scrapersList = allScrapers.map((s) => ({ name: s.name }));
