@@ -55,178 +55,33 @@ function safeLoad(name, loader) {
 safeLoad("4KHDHub", () => require("./scrapers/4khdhub"));
 safeLoad("AnimeKai", () => require("./scrapers/animekai"));
 safeLoad("Castle", () => require("./scrapers/castle"));
-// safeLoad("CineVibe", () => require("./scrapers/cinevibe"));
-// safeLoad("DahmerMovies", () => require("./scrapers/dahmermovies"));
-// safeLoad("DVDPlay", () => require("./scrapers/dvdplay"));
+safeLoad("CineVibe", () => require("./scrapers/cinevibe"));
+safeLoad("DahmerMovies", () => require("./scrapers/dahmermovies"));
+safeLoad("DVDPlay", () => require("./scrapers/dvdplay"));
 safeLoad("HDHub4u", () => require("./scrapers/hdhub4u"));
-// safeLoad("HDRezka", () => require("./scrapers/hdrezka"));
-// safeLoad("MalluMV", () => require("./scrapers/mallumv"));
+safeLoad("HDRezka", () => require("./scrapers/hdrezka"));
+safeLoad("MalluMV", () => require("./scrapers/mallumv"));
 // safeLoad("Mint", () => require("./scrapers/mint"));
 // safeLoad("MovieBox", () => require("./scrapers/moviebox"));
-// safeLoad("MovieBox", () => require("./scrapers/moviebox"));
-// safeLoad("MoviesMod", () => require("./scrapers/moviesmod"));
-// safeLoad("MyFlixer", () => require("./scrapers/myflixer-extractor"));
+safeLoad("MovieBox", () => require("./scrapers/moviebox"));
+safeLoad("MoviesMod", () => require("./scrapers/moviesmod"));
+safeLoad("MyFlixer", () => require("./scrapers/myflixer-extractor"));
 safeLoad("NetMirror", () => require("./scrapers/netmirror"));
 // safeLoad("ShowBox", () => require("./scrapers/showbox"));
 safeLoad("StreamFlix", () => require("./scrapers/streamflix"));
 // safeLoad("UHDMovies", () => require("./scrapers/uhdmovies"));
-// safeLoad("Videasy", () => require("./scrapers/videasy"));
-// safeLoad("VidLink", () => require("./scrapers/vidlink"));
-// safeLoad("VidNest", () => require("./scrapers/vidnest"));
-// safeLoad("VidNest-Anime", () => require("./scrapers/vidnest-anime"));
-// safeLoad("VidRock", () => require("./scrapers/vidrock"));
-// safeLoad("VidSrc", () => require("./scrapers/vidsrc"));
+ safeLoad("Videasy", () => require("./scrapers/videasy"));
+ safeLoad("VidLink", () => require("./scrapers/vidlink"));
+ safeLoad("VidNest", () => require("./scrapers/vidnest"));
+safeLoad("VidNest-Anime", () => require("./scrapers/vidnest-anime"));
+ safeLoad("VidRock", () => require("./scrapers/vidrock"));
+ safeLoad("VidSrc", () => require("./scrapers/vidsrc"));
 safeLoad("VixSrc", () => require("./scrapers/vixsrc"));
 safeLoad("WebStreamr", () => require("./scrapers/webstreamr"));
-// safeLoad("Watch32", () => require("./scrapers/watch32"));
-// safeLoad("XPrime", () => require("./scrapers/xprime"));
+safeLoad("Watch32", () => require("./scrapers/watch32"));
+safeLoad("XPrime", () => require("./scrapers/xprime"));
 safeLoad("YFlix", () => require("./scrapers/yflix"));
-////////////////new providers
-safeLoad("Aniarsiv", () => require("./providers/aniarsiv"));
-safeLoad("Animecix", () => require("./providers/animecix"));
-safeLoad("Animeler", () => require("./providers/animeler"));
-safeLoad("Animetr", () => require("./providers/animetr"));
-safeLoad("Animexe", () => require("./providers/animexe"));
-safeLoad("Anizm", () => require("./providers/anizm"));
-safeLoad("Asyaanimeleri", () => require("./providers/asyaanimeleri"));
-safeLoad("Asyadizi", () => require("./providers/asyadizi"));
-safeLoad("Asyadizileriizle", () => require("./providers/asyadizileriizle"));
-safeLoad("Asyafanatikleri", () => require("./providers/asyafanatikleri"));
-safeLoad("Asyafilmizle", () => require("./providers/asyafilmizle"));
-safeLoad("Asyamax", () => require("./providers/asyamax"));
-safeLoad("Asyawatch", () => require("./providers/asyawatch"));
-safeLoad("Atv", () => require("./providers/atv"));
-safeLoad("Belgeselx", () => require("./providers/belgeselx"));
-safeLoad("Bicaps", () => require("./providers/bicaps"));
-safeLoad("Bigbullpremium", () => require("./providers/bigbullpremium"));
-safeLoad("Birasyadizi", () => require("./providers/birasyadizi"));
-safeLoad("Buzfilmizle3", () => require("./providers/buzfilmizle3"));
-safeLoad("Canlidizi", () => require("./providers/canlidizi"));
-safeLoad("Canlitv-spor", () => require("./providers/canlitv-spor"));
-safeLoad("Cizgimax", () => require("./providers/cizgimax"));
-safeLoad("Cizgisite", () => require("./providers/cizgisite"));
-safeLoad("Ddizi", () => require("./providers/ddizi"));
-safeLoad("Ddizibox", () => require("./providers/ddizibox"));
-safeLoad("Ddizimag", () => require("./providers/ddizimag"));
-safeLoad("Diziabi", () => require("./providers/diziabi"));
-safeLoad("Diziasia", () => require("./providers/diziasia"));
-safeLoad("Dizibaba", () => require("./providers/dizibaba"));
-safeLoad("Dizibak", () => require("./providers/dizibak"));
-safeLoad("Dizibal", () => require("./providers/dizibal"));
-safeLoad("Dizibol", () => require("./providers/dizibol"));
-safeLoad("Dizibox", () => require("./providers/dizibox"));
-safeLoad("Diziboxizle", () => require("./providers/diziboxizle"));
-safeLoad("Dizican", () => require("./providers/dizican"));
-safeLoad("Dizicehennemi", () => require("./providers/dizicehennemi"));
-safeLoad("Dizidad", () => require("./providers/dizidad"));
-safeLoad("Dizifilmizle", () => require("./providers/dizifilmizle"));
-safeLoad("Dizifon", () => require("./providers/dizifon"));
-safeLoad("Dizigecesi", () => require("./providers/dizigecesi"));
-safeLoad("Dizigom", () => require("./providers/dizigom"));
-safeLoad("Diziizle", () => require("./providers/diziizle"));
-safeLoad("Dizikorea3", () => require("./providers/dizikorea3"));
-safeLoad("Dizikutusu", () => require("./providers/dizikutusu"));
-safeLoad("Dizilab", () => require("./providers/dizilab"));
-safeLoad("Dizilife", () => require("./providers/dizilife"));
-safeLoad("Dizilla", () => require("./providers/dizilla"));
-safeLoad("Dizimanya", () => require("./providers/dizimanya"));
-safeLoad("Dizimom", () => require("./providers/dizimom"));
-safeLoad("Dizipal", () => require("./providers/dizipal"));
-safeLoad("Dizipod", () => require("./providers/dizipod"));
-safeLoad("Dizirella", () => require("./providers/dizirella"));
-safeLoad("Diziroll", () => require("./providers/diziroll"));
-safeLoad("Dizisol", () => require("./providers/dizisol"));
-safeLoad("Dizist", () => require("./providers/dizist"));
-safeLoad("Diziwatch", () => require("./providers/diziwatch"));
-safeLoad("Diziyou", () => require("./providers/diziyou"));
-safeLoad("Dmax", () => require("./providers/dmax"));
-safeLoad("Dramadizilerim", () => require("./providers/dramadizilerim"));
-safeLoad("Dramadunyam", () => require("./providers/dramadunyam"));
-safeLoad("Dramavakti", () => require("./providers/dramavakti"));
-safeLoad("Filmburada", () => require("./providers/filmburada"));
-safeLoad("Filmcibaba", () => require("./providers/filmcibaba"));
-safeLoad("Filmdozu", () => require("./providers/filmdozu"));
-safeLoad("Filmekseni", () => require("./providers/filmekseni"));
-safeLoad("Filmgecesi", () => require("./providers/filmgecesi"));
-safeLoad("Filmifullizle", () => require("./providers/filmifullizle"));
-safeLoad("Filmizle", () => require("./providers/filmizle"));
-safeLoad("Filmizlech", () => require("./providers/filmizlech"));
-safeLoad("Filmizlehell", () => require("./providers/filmizlehell"));
-safeLoad("Filmizyon", () => require("./providers/filmizyon"));
-safeLoad("Filmkovasi", () => require("./providers/filmkovasi"));
-safeLoad("Filmmakinesi", () => require("./providers/filmmakinesi"));
-safeLoad("Filmmirasim", () => require("./providers/filmmirasim"));
-safeLoad("Filmmodu", () => require("./providers/filmmodu"));
-safeLoad("Fullhdfilm", () => require("./providers/fullhdfilm"));
-safeLoad("Fullhdfilmizlesene", () => require("./providers/fullhdfilmizlesene"));
-safeLoad("Hdfilmcehennemi", () => require("./providers/hdfilmcehennemi"));
-safeLoad("Hdfilmcehennemi2", () => require("./providers/hdfilmcehennemi2"));
-safeLoad("Hdfilmdelisi", () => require("./providers/hdfilmdelisi"));
-safeLoad("Hdfilmdiziizle", () => require("./providers/hdfilmdiziizle"));
-safeLoad("Hdfilmizle", () => require("./providers/hdfilmizle"));
-safeLoad("Hdfilmizlebest", () => require("./providers/hdfilmizlebest"));
-safeLoad("Hdkore", () => require("./providers/hdkore"));
-safeLoad("Inattvdizi", () => require("./providers/inattvdizi"));
-safeLoad("Inattvfilmler", () => require("./providers/inattvfilmler"));
-safeLoad("Izle7", () => require("./providers/izle7"));
-safeLoad("Izlefilm", () => require("./providers/izlefilm"));
-safeLoad("Jetfilmizle", () => require("./providers/jetfilmizle"));
-safeLoad("Kanald", () => require("./providers/kanald"));
-safeLoad("Koreanturk", () => require("./providers/koreanturk"));
-safeLoad("Kralfilmizle", () => require("./providers/kralfilmizle"));
-safeLoad("Kultfilmler", () => require("./providers/kultfilmler"));
-safeLoad("Liderfilm", () => require("./providers/liderfilm"));
-safeLoad("Lovefilm", () => require("./providers/lovefilm"));
-safeLoad("Minidiziizle", () => require("./providers/minidiziizle"));
-safeLoad("Minikacocuk", () => require("./providers/minikacocuk"));
-safeLoad("Minikago", () => require("./providers/minikago"));
-safeLoad("Netfilmizle", () => require("./providers/netfilmizle"));
-safeLoad("Nowtv", () => require("./providers/nowtv"));
-safeLoad("Onepacetr", () => require("./providers/onepacetr"));
-safeLoad("Onlinedizi", () => require("./providers/onlinedizi"));
-safeLoad("Onlinefilmizle", () => require("./providers/onlinefilmizle"));
-safeLoad("Openanime", () => require("./providers/openanime"));
-safeLoad("P720pizle", () => require("./providers/p720pizle"));
-safeLoad("Puhutv", () => require("./providers/puhutv"));
-safeLoad("Rectv", () => require("./providers/rectv"));
-safeLoad("Roketdizi", () => require("./providers/roketdizi"));
-safeLoad("Seicode", () => require("./providers/seicode"));
-safeLoad("Selcukflix", () => require("./providers/selcukflix"));
-safeLoad("Setfilmizle", () => require("./providers/setfilmizle"));
-safeLoad("Sezonlukdizi", () => require("./providers/sezonlukdizi"));
-safeLoad("Shortizle", () => require("./providers/shortizle"));
-safeLoad("Showtv", () => require("./providers/showtv"));
-safeLoad("Sinemacx", () => require("./providers/sinemacx"));
-safeLoad("Sinemaizle", () => require("./providers/sinemaizle"));
-safeLoad("Sinemakolik", () => require("./providers/sinemakolik"));
-safeLoad("Sinemetrik", () => require("./providers/sinemetrik"));
-safeLoad("Sinezy", () => require("./providers/sinezy"));
-safeLoad("Sonanime", () => require("./providers/sonanime"));
-safeLoad("Startv", () => require("./providers/startv"));
-safeLoad("Tlctr", () => require("./providers/tlctr"));
-safeLoad("Toruko", () => require("./providers/toruko"));
-safeLoad("Trdiziizle", () => require("./providers/trdiziizle"));
-safeLoad("Trt1", () => require("./providers/trt1"));
-safeLoad("Turkanimetv", () => require("./providers/turkanimetv"));
-safeLoad("Turkcecizgi", () => require("./providers/turkcecizgi"));
-safeLoad("Turkcedizi", () => require("./providers/turkcedizi"));
-safeLoad("Tv2", () => require("./providers/tv2"));
-safeLoad("Tv8", () => require("./providers/tv8"));
-safeLoad("Tvdiziler", () => require("./providers/tvdiziler"));
-safeLoad("Ultrafilmizle", () => require("./providers/ultrafilmizle"));
-safeLoad("Venusfilmizle", () => require("./providers/venusfilmizle"));
-safeLoad("Webdramaturkey2", () => require("./providers/webdramaturkey2"));
-safeLoad("Webfilmizle", () => require("./providers/webfilmizle"));
-safeLoad("Weboo", () => require("./providers/weboo"));
-safeLoad("Webteizle", () => require("./providers/webteizle"));
-safeLoad("Yabancidizi", () => require("./providers/yabancidizi"));
-safeLoad("Yerlidiziler", () => require("./providers/yerlidiziler"));
-safeLoad("Yesilcamtv", () => require("./providers/yesilcamtv"));
-safeLoad("Youtubedizifilm", () => require("./providers/youtubedizifilm"));
-safeLoad("Zdizi", () => require("./providers/zdizi"));
-safeLoad("Zipfilmizle", () => require("./providers/zipfilmizle"));
 
-////////////////
 // List of available scrapers (derived from loaded ones)
 const scrapersList = allScrapers.map((s) => ({ name: s.name }));
 
@@ -346,11 +201,11 @@ function createAddonManifest(config) {
   }
 
   return {
-    id: "megascraper",
-    version: "1",
-    name: "Megascraper",
+    id: "multiscraper.sagarchaulagai.github.io",
+    version: "1.0.0",
+    name: "MultiScraper",
     description: description,
-    logo: `${BASE_URL}/assets/icon.webp`,
+    logo: `${BASE_URL}/assets/icon.png`,
     resources: ["stream"],
     types: ["movie", "series"],
     catalogs: [],
